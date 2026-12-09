@@ -10,6 +10,7 @@ import { ClientLoginPage } from "../pages/clientLoginPage";
 import fs from "fs/promises";
 import dotenv from "dotenv";
 import path from "path";
+import { ClientLoginForgotPasswordPage } from "../pages/clientLoginForgotPasswordPage";
 
 dotenv.config({
   path: path.resolve(__dirname, "../../testcases.env"),
@@ -28,6 +29,7 @@ type Fixtures = {
   clientLoginShoppingPageWithToken: ClientLoginShoppingPage;
   clientLoginPage: ClientLoginPage;
   clientLoginPageAfterLogin: ClientLoginPage;
+  clientLoginForgotPasswordPage: ClientLoginForgotPasswordPage;
 };
 export const test = base.extend<Fixtures>({
   afterLoginPage: async ({ page }, use) => {
@@ -80,5 +82,10 @@ export const test = base.extend<Fixtures>({
     await clientLoginPageAfterLogin.navigateToPage();
     await clientLoginPageAfterLogin.loginInto();
     await use(clientLoginPageAfterLogin);
+  },
+  clientLoginForgotPasswordPage: async({page},use) => {
+    const clientLoginForgotPasswordPage = new ClientLoginForgotPasswordPage(baseurl,page);
+    await clientLoginForgotPasswordPage.navigateToForgotPasswordPage();
+    await use(clientLoginForgotPasswordPage);
   },
 });
